@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Quantum Number Analysis Engine</title>
+
+<style>
+    body{
+        margin:0;
+        padding:30px;
+        background:#0b0f1a;
+        color:#ffffff;
+        font-family:Arial, sans-serif;
+    }
+
+    h1{
+        color:#00ffd5;
+        text-align:center;
+        margin-bottom:10px;
+    }
+
+    h2{
+        color:#ffd700;
+        margin-top:40px;
+    }
+
+    .card{
+        background:#141c2f;
+        border-radius:15px;
+        padding:20px;
+        margin-top:20px;
+        box-shadow:0 0 15px rgba(0,255,213,0.2);
+    }
+
+    .number-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+        gap:15px;
+        margin-top:20px;
+    }
+
+    .number-box{
+        background:#1e2942;
+        padding:15px;
+        border-radius:12px;
+        text-align:center;
+        transition:0.3s;
+        border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .number-box:hover{
+        transform:translateY(-5px);
+        background:#243354;
+        box-shadow:0 0 15px rgba(0,255,213,0.3);
+    }
+
+    .score{
+        color:#00ffd5;
+        font-size:14px;
+        margin-top:8px;
+    }
+
+    button{
+        margin-top:25px;
+        padding:15px 25px;
+        background:#00ffd5;
+        color:#000;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        font-weight:bold;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:#00c8a9;
+    }
+
+    .heatbar{
+        height:20px;
+        border-radius:20px;
+        margin-top:10px;
+        background:linear-gradient(to right,#00ffd5,#ffd700);
+    }
+
+    .footer{
+        margin-top:40px;
+        text-align:center;
+        opacity:0.6;
+    }
+</style>
+</head>
+<body>
+
+<h1>🔥 Quantum Number Analysis Engine</h1>
+<p style="text-align:center;">
+AI-style statistical visualization for educational & entertainment purposes.
+</p>
+
+<div class="card">
+
+<h2>Digit Resonance</h2>
+
+<div id="digitHeat"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Ultimate Quantum Pool</h2>
+
+<div class="number-grid" id="numberGrid"></div>
+
+<button onclick="generateNewSet()">
+Generate New Quantum Numbers
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>AI Core Theory</h2>
+
+<ul>
+<li>Behavioral Randomness</li>
+<li>Digit Resonance</li>
+<li>Entropy Balance</li>
+<li>Rotational Echo</li>
+<li>Pair Frequency</li>
+<li>Pseudo Random Clustering</li>
+</ul>
+
+</div>
+
+<div class="footer">
+Quantum Simulation Engine v1.0 | Vanilla JavaScript
+</div>
+
+<script>
+
+const baseNumbers = [
+    "7062",
+    "6410",
+    "4826",
+    "2067",
+    "7602",
+    "4627",
+    "6024",
+    "2706",
+    "6284",
+    "1408",
+    "5730",
+    "3648",
+    "9170",
+    "2856",
+    "4380",
+    "6117",
+    "7006",
+    "2660",
+    "8308",
+    "9556"
+];
+
+const digitStrength = {
+    0:95,
+    1:40,
+    2:85,
+    3:45,
+    4:70,
+    5:50,
+    6:100,
+    7:80,
+    8:55,
+    9:35
+};
+
+function renderHeatMap(){
+
+    const container = document.getElementById("digitHeat");
+
+    container.innerHTML = "";
+
+    for(let digit in digitStrength){
+
+        const item = document.createElement("div");
+
+        item.innerHTML = `
+            <strong>Digit ${digit}</strong>
+            <div class="heatbar" style="width:${digitStrength[digit]}%"></div>
+        `;
+
+        item.style.marginBottom = "15px";
+
+        container.appendChild(item);
+    }
+}
+
+function calculateQuantumScore(number){
+
+    let score = 0;
+
+    for(let digit of number){
+
+        score += digitStrength[digit];
+    }
+
+    // entropy balancing
+    const uniqueDigits = new Set(number).size;
+
+    score += uniqueDigits * 5;
+
+    // repeat digit bonus
+    if(uniqueDigits < 4){
+        score += 10;
+    }
+
+    return Math.min(99, Math.floor(score / 4));
+}
+
+function renderNumbers(){
+
+    const grid = document.getElementById("numberGrid");
+
+    grid.innerHTML = "";
+
+    baseNumbers.forEach(num => {
+
+        const score = calculateQuantumScore(num);
+
+        const box = document.createElement("div");
+
+        box.className = "number-box";
+
+        box.innerHTML = `
+            <h3>${num}</h3>
+            <div class="score">
+                Quantum Score : ${score}%
+            </div>
+        `;
+
+        grid.appendChild(box);
+    });
+}
+
+function randomDigit(){
+
+    return Math.floor(Math.random() * 10);
+}
+
+function generateQuantumNumber(){
+
+    let number = "";
+
+    for(let i=0; i<4; i++){
+
+        const hotDigits = [0,2,4,6,7];
+
+        const useHot = Math.random() > 0.35;
+
+        if(useHot){
+
+            number += hotDigits[
+                Math.floor(Math.random() * hotDigits.length)
+            ];
+
+        }else{
+
+            number += randomDigit();
+        }
+    }
+
+    return number;
+}
+
+function generateNewSet(){
+
+    baseNumbers.length = 0;
+
+    for(let i=0; i<20; i++){
+
+        baseNumbers.push(generateQuantumNumber());
+    }
+
+    renderNumbers();
+}
+
+renderHeatMap();
+renderNumbers();
+
+</script>
+
+</body>
+</html>
